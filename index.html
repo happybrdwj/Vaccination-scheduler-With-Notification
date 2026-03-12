@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-shell">
+
+        <!-- Sidebar -->
+        <nav class="sidebar">
+          <div class="sidebar-logo">
+            <div class="logo-icon">💉</div>
+            <h2>VaxTrack</h2>
+            <p>Vaccination Scheduler</p>
+          </div>
+      
+          <div class="nav-item active" onclick="switchPage('dashboard', this)">
+            <span class="nav-icon">🏠</span>
+            <span>Dashboard</span>
+          </div>
+          <div class="nav-item" onclick="switchPage('notifications', this)">
+            <span class="nav-icon">🔔</span>
+            <span>Notifications</span>
+            <span class="nav-badge" id="nav-badge">3</span>
+          </div>
+          <div class="nav-item" onclick="switchPage('schedule', this)">
+            <span class="nav-icon">📅</span>
+            <span>Schedule</span>
+          </div>
+          <div class="nav-item" onclick="switchPage('add', this)">
+            <span class="nav-icon">➕</span>
+            <span>Add Vaccine</span>
+          </div>
+          <div class="nav-item" onclick="switchPage('settings', this)">
+            <span class="nav-icon">⚙️</span>
+            <span>Settings</span>
+          </div>
+        </nav>
+      
+        <!-- Main Content -->
+        <main class="main">
+      
+          <!-- Dashboard -->
+          <div id="page-dashboard" class="page active">
+            <div class="page-header">
+              <h1>Dashboard</h1>
+              <p>Your vaccination health overview — March 12, 2026</p>
+            </div>
+      
+            <div class="stat-grid">
+              <div class="stat-card">
+                <div class="stat-label">Total vaccines</div>
+                <div class="stat-val blue" id="stat-total">5</div>
+                <div class="stat-sub">tracked entries</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label">Completed</div>
+                <div class="stat-val green" id="stat-done">2</div>
+                <div class="stat-sub">fully vaccinated</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label">Upcoming</div>
+                <div class="stat-val amber" id="stat-upcoming">2</div>
+                <div class="stat-sub">due this month</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label">Overdue</div>
+                <div class="stat-val red" id="stat-overdue">1</div>
+                <div class="stat-sub">needs attention</div>
+              </div>
+            </div>
+      
+            <div class="section-label">Recent alerts</div>
+            <div class="notif-list">
+              <div class="notif-item urgent">
+                <div class="notif-icon red">⚠️</div>
+                <div class="notif-body">
+                  <div class="notif-title">Influenza vaccine overdue <span class="badge urgent">Overdue</span></div>
+                  <div class="notif-desc">Scheduled for Nov 1, 2024. Please reschedule with your healthcare provider as soon as possible.</div>
+                  <div class="notif-time">Nov 3, 2024</div>
+                </div>
+              </div>
+              <div class="notif-item soon">
+                <div class="notif-icon blue">📅</div>
+                <div class="notif-body">
+                  <div class="notif-title">COVID-19 booster due in 5 days <span class="badge soon">Soon</span></div>
+                  <div class="notif-desc">Appointment confirmed at City Health Clinic, March 17. Bring your vaccination card.</div>
+                  <div class="notif-time">Today, 9:00 AM</div>
+                </div>
+              </div>
+              <div class="notif-item done">
+                <div class="notif-icon green">✅</div>
+                <div class="notif-body">
+                  <div class="notif-title">Hepatitis B — Dose 2 completed <span class="badge done">Done</span></div>
+                  <div class="notif-desc">Next and final dose (Dose 3) has been scheduled for June 12, 2026.</div>
+                  <div class="notif-time">Mar 5, 2026</div>
+                </div>
+              </div>
+            </div>
+          </div>
+      
+          <!-- Notifications -->
+          <div id="page-notifications" class="page">
+            <div class="page-header">
+              <h1>Notifications</h1>
+              <p>All vaccination alerts and reminders</p>
+            </div>
+            <div class="notif-list" id="notif-list">
+              <div class="notif-item urgent">
+                <div class="notif-icon red">⚠️</div>
+                <div class="notif-body">
+                  <div class="notif-title">Influenza vaccine overdue <span class="badge urgent">Overdue</span></div>
+                  <div class="notif-desc">Scheduled for Nov 1, 2024. Please reschedule immediately with your healthcare provider.</div>
+                  <div class="notif-time">Nov 3, 2024</div>
+                </div>
+              </div>
+              <div class="notif-item soon">
+                <div class="notif-icon blue">📅</div>
+                <div class="notif-body">
+                  <div class="notif-title">COVID-19 booster — 5 days away <span class="badge soon">Soon</span></div>
+                  <div class="notif-desc">City Health Clinic, March 17, 2026. Bring your vaccination card. Address: 12 Main St.</div>
+                  <div class="notif-time">Mar 12, 2026 — 9:00 AM</div>
+                </div>
+              </div>
+              <div class="notif-item warning">
+                <div class="notif-icon amber">🔔</div>
+                <div class="notif-body">
+                  <div class="notif-title">Tetanus booster due in 3 weeks <span class="badge info">Reminder</span></div>
+                  <div class="notif-desc">Your 10-year Tetanus booster is due April 2, 2026. Schedule your appointment soon.</div>
+                  <div class="notif-time">Mar 12, 2026 — 8:00 AM</div>
+                </div>
+              </div>
+              <div class="notif-item done">
+                <div class="notif-icon green">✅</div>
+                <div class="notif-body">
+                  <div class="notif-title">Hepatitis B Dose 2 complete <span class="badge done">Done</span></div>
+                  <div class="notif-desc">Next dose (Dose 3) auto-scheduled for June 12, 2026. A 7-day reminder will be sent.</div>
+                  <div class="notif-time">Mar 5, 2026</div>
+                </div>
+              </div>
+            </div>
+          </div>
+      
+          <!-- Schedule -->
+          <div id="page-schedule" class="page">
+            <div class="page-header">
+              <h1>Schedule</h1>
+              <p>Your complete vaccination timeline</p>
+            </div>
+            <div id="schedule-list">
+              <div class="sched-item">
+                <div class="sched-top">
+                  <div>
+                    <div class="sched-name">Influenza (Flu Shot)</div>
+                    <div class="sched-date">Was due: November 1, 2024</div>
+                    <div class="sched-dose">Annual dose · Dr. Sharma, City Clinic</div>
+                  </div>
+                  <span class="status-pill overdue">Overdue</span>
+                </div>
+              </div>
+              <div class="sched-item">
+                <div class="sched-top">
+                  <div>
+                    <div class="sched-name">COVID-19 Booster</div>
+                    <div class="sched-date">Due: March 17, 2026</div>
+                    <div class="sched-dose">Dose 4 · City Health Clinic</div>
+                  </div>
+                  <span class="status-pill today">In 5 days</span>
+                </div>
+              </div>
+              <div class="sched-item">
+                <div class="sched-top">
+                  <div>
+                    <div class="sched-name">Tetanus Booster (Td)</div>
+                    <div class="sched-date">Due: April 2, 2026</div>
+                    <div class="sched-dose">10-year booster · Primary Care</div>
+                  </div>
+                  <span class="status-pill upcoming">Upcoming</span>
+                </div>
+              </div>
+              <div class="sched-item">
+                <div class="sched-top">
+                  <div>
+                    <div class="sched-name">Hepatitis B</div>
+                    <div class="sched-date">Dose 3 due: June 12, 2026</div>
+                    <div class="sched-dose">Dose 2 of 3 completed · General Hospital</div>
+                  </div>
+                  <span class="status-pill upcoming">Upcoming</span>
+                </div>
+                <div class="progress-bar"><div class="progress-fill" style="width:66%;"></div></div>
+              </div>
+              <div class="sched-item">
+                <div class="sched-top">
+                  <div>
+                    <div class="sched-name">MMR (Measles, Mumps, Rubella)</div>
+                    <div class="sched-date">Completed: January 15, 2023</div>
+                    <div class="sched-dose">Full course complete · City Clinic</div>
+                  </div>
+                  <span class="status-pill completed">Completed</span>
+                </div>
+                <div class="progress-bar"><div class="progress-fill" style="width:100%;"></div></div>
+              </div>
+            </div>
+          </div>
+      
+          <!-- Add Vaccine -->
+          <div id="page-add" class="page">
+            <div class="page-header">
+              <h1>Add Vaccine</h1>
+              <p>Schedule a new vaccination entry with reminders</p>
+            </div>
+            <div class="form-card">
+              <div class="form-section-title">Vaccine details</div>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label class="form-label">Vaccine name *</label>
+                  <input type="text" id="f-name" placeholder="e.g. Hepatitis A" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Due date *</label>
+                  <input type="date" id="f-date" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Dose</label>
+                  <select id="f-dose">
+                    <option value="Dose 1">Dose 1</option>
+                    <option value="Dose 2">Dose 2</option>
+                    <option value="Dose 3">Dose 3</option>
+                    <option value="Annual / booster">Annual / booster</option>
+                    <option value="Single dose">Single dose</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Healthcare provider</label>
+                  <input type="text" id="f-provider" placeholder="Clinic or doctor name" />
+                </div>
+                <div class="form-group form-full">
+                  <label class="form-label">Notes</label>
+                  <input type="text" id="f-notes" placeholder="Special instructions, location, etc." />
+                </div>
+      
+                <div class="form-group">
+                  <label class="form-label">Reminder timing</label>
+                  <select id="f-remind">
+                    <option value="1">1 day before</option>
+                    <option value="3">3 days before</option>
+                    <option value="7" selected>7 days before</option>
+                    <option value="14">14 days before</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Notify via</label>
+                  <select id="f-channel">
+                    <option>Push notification</option>
+                    <option>SMS</option>
+                    <option>Email</option>
+                    <option>All channels</option>
+                  </select>
+                </div>
+      
+                <div class="form-group">
+                  <label class="form-label">Total doses</label>
+                  <select id="f-total">
+                    <option value="1">1 dose series</option>
+                    <option value="2">2 dose series</option>
+                    <option value="3" selected>3 dose series</option>
+                    <option value="0">Ongoing / annual</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Status</label>
+                  <select id="f-status">
+                    <option value="upcoming">Upcoming</option>
+                    <option value="completed">Completed</option>
+                    <option value="overdue">Overdue</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-actions">
+                <button class="btn btn-ghost" onclick="clearForm()">Clear</button>
+                <button class="btn btn-primary" onclick="addVaccine()">Save &amp; schedule reminder</button>
+              </div>
+            </div>
+          </div>
+      
+          <!-- Settings -->
+          <div id="page-settings" class="page">
+            <div class="page-header">
+              <h1>Settings</h1>
+              <p>Manage notification preferences and account options</p>
+            </div>
+      
+            <div class="settings-group">
+              <div class="settings-group-title">Notification channels</div>
+              <div class="toggle-row">
+                <div class="toggle-info"><div class="tl">Push notifications</div><div class="ts">Receive alerts on your device</div></div>
+                <button class="toggle-btn on" onclick="this.classList.toggle('on')"></button>
+              </div>
+              <div class="toggle-row">
+                <div class="toggle-info"><div class="tl">SMS reminders</div><div class="ts">Text message to your registered phone</div></div>
+                <button class="toggle-btn on" onclick="this.classList.toggle('on')"></button>
+              </div>
+              <div class="toggle-row">
+                <div class="toggle-info"><div class="tl">Email alerts</div><div class="ts">Sent to your registered email address</div></div>
+                <button class="toggle-btn" onclick="this.classList.toggle('on')"></button>
+              </div>
+              <div class="toggle-row">
+                <div class="toggle-info"><div class="tl">Overdue daily reminders</div><div class="ts">Daily alerts until overdue vaccines are booked</div></div>
+                <button class="toggle-btn on" onclick="this.classList.toggle('on')"></button>
+              </div>
+            </div>
+      
+            <div class="settings-group">
+              <div class="settings-group-title">Reminder timing</div>
+              <div class="toggle-row">
+                <div class="toggle-info"><div class="tl">14 days before</div><div class="ts">Early planning reminder</div></div>
+                <button class="toggle-btn" onclick="this.classList.toggle('on')"></button>
+              </div>
+              <div class="toggle-row">
+                <div class="toggle-info"><div class="tl">7 days before</div><div class="ts">Standard reminder (recommended)</div></div>
+                <button class="toggle-btn on" onclick="this.classList.toggle('on')"></button>
+              </div>
+              <div class="toggle-row">
+                <div class="toggle-info"><div class="tl">3 days before</div><div class="ts">Follow-up reminder</div></div>
+                <button class="toggle-btn on" onclick="this.classList.toggle('on')"></button>
+              </div>
+              <div class="toggle-row">
+                <div class="toggle-info"><div class="tl">Day of appointment</div><div class="ts">Morning reminder on due date</div></div>
+                <button class="toggle-btn on" onclick="this.classList.toggle('on')"></button>
+              </div>
+            </div>
+      
+            <div class="settings-group">
+              <div class="settings-group-title">Account & sync</div>
+              <div class="toggle-row">
+                <div class="toggle-info"><div class="tl">Family member access</div><div class="ts">Manage vaccination records for family</div></div>
+                <button class="toggle-btn" onclick="this.classList.toggle('on')"></button>
+              </div>
+              <div class="toggle-row">
+                <div class="toggle-info"><div class="tl">Sync with health app</div><div class="ts">Export to Apple Health / Google Fit</div></div>
+                <button class="toggle-btn" onclick="this.classList.toggle('on')"></button>
+              </div>
+              <div class="toggle-row">
+                <div class="toggle-info"><div class="tl">Doctor can view records</div><div class="ts">Share schedule with healthcare provider</div></div>
+                <button class="toggle-btn on" onclick="this.classList.toggle('on')"></button>
+              </div>
+            </div>
+          </div>
+      
+        </main>
+      </div>
+      
+      <div class="snackbar" id="snackbar"></div>
+</body>
+<script src="script.js"></script>
+</html>

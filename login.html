@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Login</title>
+<link rel="stylesheet" href="style.css">
+<style>
+body{
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+background:#f4f4f4;
+font-family:Arial;
+}
+
+.login-box{
+background:white;
+padding:30px;
+border-radius:8px;
+width:300px;
+box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+.login-box h2{
+text-align:center;
+margin-bottom:20px;
+}
+
+.login-box input{
+width:100%;
+padding:10px;
+margin:10px 0;
+}
+
+.login-box button{
+width:100%;
+padding:10px;
+background:#4CAF50;
+border:none;
+color:white;
+cursor:pointer;
+}
+
+#error{
+color:red;
+text-align:center;
+}
+</style>
+</head>
+
+<body>
+
+<div class="login-box">
+
+<h2>Login</h2>
+
+<input type="text" id="username" placeholder="Username">
+<input type="password" id="password" placeholder="Password">
+
+<button onclick="login()">Login</button>
+
+<p id="error"></p>
+
+</div>
+
+<script>
+
+function login(){
+
+let user=document.getElementById("username").value;
+let pass=document.getElementById("password").value;
+
+if(user==="admin_user" && pass==="123456789"){
+
+localStorage.setItem("login","true");
+window.location.href="index.html";
+
+}
+else{
+
+document.getElementById("error").innerText="Invalid login";
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
